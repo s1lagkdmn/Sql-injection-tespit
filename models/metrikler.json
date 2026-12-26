@@ -1,0 +1,144 @@
+{
+  "egitim_tarihi": "2026-12-26T10:45:34",
+  "en_iyi": "Lojistik Regresyon",
+  "neden": "Lojistik Regresyon, eğitim verisindeki 3 katlı çapraz doğrulamada en yüksek ortalama F1 değerini aldı (%99,81; ikinci sıradaki Doğrusal SVM: %99,78). F1, kaçırılan saldırıları ve yanlış alarmları birlikte cezalandırdığı için ana ölçüt seçildi. Ayrılan test setinde 11 saldırıyı kaçırdı ve 4 yanlış alarm verdi. Random Forest test setinde biraz daha yüksek F1 aldı (%99,84); ancak test sonucu seçimde kullanılmaz, yoksa test seti tarafsızlığını yitirir. Lojistik Regresyon sorgu başına 1,0 ms, Random Forest 7,6 ms sürüyor.",
+  "veri": {
+    "adimlar": [
+      [
+        "Ham veri",
+        30919
+      ],
+      [
+        "Çelişkili etiketliler çıkarıldı",
+        30908
+      ],
+      [
+        "Normalleştirme sonrası tekrarlar çıkarıldı",
+        30807
+      ],
+      [
+        "Tek kelimelik hatalı saldırı etiketleri çıkarıldı",
+        30770
+      ]
+    ],
+    "egitim": 24616,
+    "test": 6154,
+    "test_saldiri": 2253,
+    "grup": 25310
+  },
+  "modeller": [
+    {
+      "ad": "Naive Bayes",
+      "dogruluk": 0.83507,
+      "kesinlik": 0.69081,
+      "duyarlilik": 0.99467,
+      "f1": 0.81535,
+      "roc_auc": 0.99814,
+      "pr_auc": 0.99806,
+      "cv_f1": 0.9897,
+      "cv_f1_std": 0.00482,
+      "cv_duyarlilik": 0.99479,
+      "gecikme_ms": 1.12,
+      "karisiklik": {
+        "tn": 2898,
+        "fp": 1003,
+        "fn": 12,
+        "tp": 2241
+      }
+    },
+    {
+      "ad": "Lojistik Regresyon",
+      "dogruluk": 0.99756,
+      "kesinlik": 0.99822,
+      "duyarlilik": 0.99512,
+      "f1": 0.99667,
+      "roc_auc": 0.99921,
+      "pr_auc": 0.99945,
+      "cv_f1": 0.99811,
+      "cv_f1_std": 0.00052,
+      "cv_duyarlilik": 0.99656,
+      "gecikme_ms": 1.03,
+      "karisiklik": {
+        "tn": 3897,
+        "fp": 4,
+        "fn": 11,
+        "tp": 2242
+      }
+    },
+    {
+      "ad": "Doğrusal SVM",
+      "dogruluk": 0.99773,
+      "kesinlik": 0.99866,
+      "duyarlilik": 0.99512,
+      "f1": 0.99689,
+      "roc_auc": 0.99872,
+      "pr_auc": 0.9987,
+      "cv_f1": 0.99778,
+      "cv_f1_std": 0.00034,
+      "cv_duyarlilik": 0.99589,
+      "gecikme_ms": 2.12,
+      "karisiklik": {
+        "tn": 3898,
+        "fp": 3,
+        "fn": 11,
+        "tp": 2242
+      }
+    },
+    {
+      "ad": "Random Forest",
+      "dogruluk": 0.99886,
+      "kesinlik": 0.99956,
+      "duyarlilik": 0.99734,
+      "f1": 0.99844,
+      "roc_auc": 0.99985,
+      "pr_auc": 0.99982,
+      "cv_f1": 0.99638,
+      "cv_f1_std": 8e-05,
+      "cv_duyarlilik": 0.99301,
+      "gecikme_ms": 7.61,
+      "karisiklik": {
+        "tn": 3900,
+        "fp": 1,
+        "fn": 6,
+        "tp": 2247
+      }
+    }
+  ],
+  "zor_test": [
+    {
+      "ad": "Hızlı kontrol (kural)",
+      "dogru": 37,
+      "toplam": 40,
+      "yanlis_alarm": 1,
+      "kacirilan": 2
+    },
+    {
+      "ad": "Naive Bayes",
+      "dogru": 37,
+      "toplam": 40,
+      "yanlis_alarm": 2,
+      "kacirilan": 1
+    },
+    {
+      "ad": "Lojistik Regresyon",
+      "dogru": 37,
+      "toplam": 40,
+      "yanlis_alarm": 2,
+      "kacirilan": 1
+    },
+    {
+      "ad": "Doğrusal SVM",
+      "dogru": 36,
+      "toplam": 40,
+      "yanlis_alarm": 2,
+      "kacirilan": 2
+    },
+    {
+      "ad": "Random Forest",
+      "dogru": 38,
+      "toplam": 40,
+      "yanlis_alarm": 1,
+      "kacirilan": 1
+    }
+  ]
+}

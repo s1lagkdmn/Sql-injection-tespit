@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Injection Tespiti</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong class="marka">SQL Injection Tespiti</strong>
+  <nav aria-label="Ekranlar">
+    <a href="#analiz">Girdi Analizi</a><a href="#sonuc">Analiz Sonucu</a>
+    <a href="#modeller">Model Performansı</a><a href="#gecmis">Analiz Geçmişi</a>
+  </nav>
+</header>
+<main>
+  <p id="hata" class="hata" role="alert" hidden></p>
+
+  <section id="ekran-analiz">
+    <h1>Girdi Analizi</h1>
+    <p class="alt">Bir form alanına veya adres satırına yazılabilecek metni girin. Yazarken ön kontrol yapılır.</p>
+    <form id="form">
+      <label for="sorgu">Sorgu</label>
+      <div id="kutu" class="kutu" data-durum="bos">
+        <textarea id="sorgu" rows="6" maxlength="5000" spellcheck="false" placeholder="Örneğin: ' OR 1=1 --"></textarea>
+        <div class="on" aria-live="polite">
+          <svg class="alarm" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 1.8 20.5h20.4L12 3Zm0 6v5.5m0 2.6v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="on-metin">Ön kontrol için yazmaya başlayın.</span>
+        </div>
+      </div>
+      <button id="gonder" class="ana" disabled>Tam analizi başlat</button>
+    </form>
+    <h2>Örnekle deneyin</h2>
+    <div id="ornekler" class="ornekler"></div>
+  </section>
+
+  <section id="ekran-sonuc" hidden>
+    <h1>Analiz Sonucu</h1>
+    <div id="sonuc-bos"><p class="alt">Henüz bir analiz yapılmadı.</p><a class="ana" href="#analiz">Sorgu gir</a></div>
+    <div id="sonuc-icerik" hidden></div>
+  </section>
+
+  <section id="ekran-modeller" hidden>
+    <h1>Model Performansı</h1>
+    <div id="secilen" class="kart"></div>
+    <div class="kart">
+      <div class="satir"><h2 id="grafik-baslik"></h2>
+        <label>Ölçüt <select id="olcut">
+          <option value="f1">F1</option><option value="kesinlik">Kesinlik</option>
+          <option value="duyarlilik">Duyarlılık</option><option value="dogruluk">Doğruluk</option>
+          <option value="roc_auc">ROC-AUC</option><option value="pr_auc">PR-AUC</option></select></label></div>
+      <div id="grafik"></div>
+      <p id="grafik-ipucu" class="alt"></p>
+    </div>
+    <h2>Tüm ölçütler</h2>
+    <div class="kaydir"><table id="model-tablo"></table></div>
+    <p class="alt">Kaçırılan: saldırı olduğu hâlde temiz denen örnek. Yanlış alarm: temiz olduğu hâlde saldırı denen örnek.</p>
+  </section>
+
+  <section id="ekran-gecmis" hidden>
+    <h1>Analiz Geçmişi</h1>
+    <div class="satir filtre">
+      <label>Ara <input id="ara" type="search" placeholder="Sorgu metni"></label>
+      <label>Sonuç <select id="filtre"><option value="hepsi">Hepsi</option><option value="saldiri">Saldırı</option><option value="temiz">Temiz</option></select></label>
+      <span id="sayi" class="alt" aria-live="polite"></span>
+      <button id="temizle" class="sil" type="button">Geçmişi temizle</button>
+    </div>
+    <div class="kaydir"><table id="gecmis-tablo"></table></div>
+    <p id="gecmis-bos" class="alt" hidden></p>
+  </section>
+</main>
+<dialog id="onay">
+  <h2>Tüm geçmiş silinsin mi?</h2>
+  <p>Kayıtlı analizlerin hepsi silinir ve geri getirilemez.</p>
+  <form method="dialog" class="satir"><button value="iptal">Vazgeç</button><button value="sil" class="sil">Hepsini sil</button></form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

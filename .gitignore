@@ -1,0 +1,13 @@
+# Otomatik oluşan dosyalar
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Veri seti (veri_indir.py indirir) ve kişisel analiz geçmişi
+data/Modified_SQL_Dataset.csv
+data/gecmis.db
+
+# Yalnızca raporu üretmek için kullanılan yerel dosyalar
+reports/bilgiler.json
+reports/rapor_olustur.py

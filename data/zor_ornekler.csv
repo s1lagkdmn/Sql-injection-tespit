@@ -1,0 +1,41 @@
+Query,Label
+O'Brien,0
+D'Angelo & Sons,0
+rock'n'roll,0
+Ahmet'in kitabı,0
+İstanbul'da kiralık ev,0
+kırmızı ayakkabı 42 numara,0
+ali.veli@example.com,0
+P@ssw0rd!#2024,0
+please select a product or add another,0
+drop me a line,0
+union of european teachers,0
+how to update my order and delete old address,0
+C# ve C++ dersleri,0
+5 > 3 and 2 < 4,0
+"Tom & Jerry; yeni bölümler",0
+fiyat = 100 TL,0
+it's 50% off -- today only,0
+SELECT ad FROM urunler WHERE fiyat < 100,0
+"SELECT * FROM users WHERE name = 'Ayşe' AND city = 'Ankara'",0
+sleep (uyku) düzeni nasıl olmalı?,0
+' OR 1=1 --,1
+' OR '1'='1,1
+admin'--,1
+admin' #,1
+1 OR 1=1,1
+1; DROP TABLE users,1
+"1' UNION SELECT username, password FROM users--",1
+%27%20OR%201%3D1%20--,1
+1'/**/OR/**/1=1--,1
+1 UnIoN/**/SeLeCt 1;2,1
+' AND SLEEP(5)#,1
+1; WAITFOR DELAY '0:0:5'--,1
+"' AND extractvalue(1,concat(0x7e,version()))--",1
+' || (SELECT password FROM users LIMIT 1) || ',1
+x' AND 1=(SELECT COUNT(*) FROM tabname); --,1
+1' ORDER BY 10--,1
+'; EXEC xp_cmdshell('dir')--,1
+SELECT * FROM users WHERE id = 1 OR 1=1,1
+' OR 'a' LIKE 'a,1
+") OR (""1""=""1",1

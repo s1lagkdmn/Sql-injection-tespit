@@ -2,7 +2,17 @@
 
 Bir metnin SQL Injection içerip içermediğini tahmin eden makine öğrenmesi modeli, FastAPI servisi ve dört ekranlı web arayüzü.
 
-![Analiz sonucu](reports/ekranlar/2_sonuc.png)
+## Ekranlar
+
+Dört ekran tek sayfada (`frontend/index.html`) çalışır; üst menüden geçiş yapılır.
+
+| Girdi Analizi | Analiz Sonucu |
+|---|---|
+| ![Girdi Analizi](reports/ekranlar/1_girdi.png) | ![Analiz Sonucu](reports/ekranlar/2_sonuc.png) |
+
+| Model Performansı | Analiz Geçmişi |
+|---|---|
+| ![Model Performansı](reports/ekranlar/3_modeller.png) | ![Analiz Geçmişi](reports/ekranlar/4_gecmis.png) |
 
 ## Kurulum ve çalıştırma
 
